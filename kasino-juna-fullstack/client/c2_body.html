@@ -1,0 +1,590 @@
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="floaters" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- splash -->
+<div id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <div class="sp-logo">🎰</div>
+    <h1 class="display gold-text">KASINO JUNA</h1>
+    <p id="splashMsg">menyambung database…</p>
+  </div>
+</div>
+
+<!-- big win flash -->
+<div id="bigwin"><div><div class="bw-txt" id="bwTxt">BIG WIN</div><div class="bw-sub" id="bwSub"></div></div></div>
+<!-- level up flash -->
+<div id="lvlup"><div class="lu-t" id="luT">LEVEL UP</div><div class="lu-s" id="luS"></div></div>
+
+<!-- ================= AUTH ================= -->
+<div id="auth" style="display:none">
+  <div class="auth-wrap">
+    <div class="brand-hero rise">
+      <div class="chip-88">🎰</div>
+      <h1 class="display gold-text">KASINO JUNA</h1>
+      <p>5 Meja · Server Online · Database Global</p>
+    </div>
+    <div class="glass auth-card rise rise-d2">
+      <div class="seg" id="authSeg" role="tablist">
+        <button id="segLogin" class="on" type="button">Masuk</button>
+        <button id="segReg" type="button">Daftar Baru</button>
+      </div>
+      <form id="authForm" novalidate>
+        <div style="margin-bottom:14px">
+          <label class="lbl" for="fUser">Username</label>
+          <input class="field" id="fUser" autocomplete="username" maxlength="20" placeholder="nama_sultan" required>
+        </div>
+        <div>
+          <label class="lbl" for="fPass">Password</label>
+          <input class="field" id="fPass" type="password" autocomplete="current-password" maxlength="40" placeholder="••••••" required>
+        </div>
+        <p class="form-err" id="authErr"></p>
+        <button class="btn btn-gold" id="authBtn" style="width:100%;min-height:52px;font-size:1.02rem" type="submit">
+          <span id="authBtnTxt">MASUK MEJA</span>
+        </button>
+      </form>
+      <p style="text-align:center;color:var(--mut);font-size:.7rem;margin-top:12px" id="dbTag">🌐 database global — semua pemain terhubung</p>
+    </div>
+    <p style="text-align:center;color:var(--mut);font-size:.72rem;margin-top:18px" class="rise rise-d3">
+      Pemain baru dapat <b style="color:var(--gold2)">10.000 koin</b> + bonus harian 🎁
+    </p>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" style="display:none">
+  <header class="topbar">
+    <div class="topbar-in">
+      <span class="display gold-text brand-s">KASINO JUNA</span>
+      <span class="lvl-badge" id="lvlBadge">LV 1</span>
+      <div class="wallet" id="wallet">
+        <span class="coin">Rp</span><b id="coinTxt">0</b>
+      </div>
+      <div class="whoami">
+        <b id="whoName">—</b>
+        <small id="whoRole">pemain</small>
+      </div>
+      <button class="icon-btn" id="settingsBtn" title="Pengaturan" aria-label="Pengaturan">⚙️</button>
+      <button class="icon-btn" id="logoutBtn" title="Keluar" aria-label="Keluar">⏻</button>
+    </div>
+    <div class="marquee" id="marqueeBox"><div class="track" id="marqueeTrack"><span></span><span></span></div></div>
+  </header>
+
+  <main>
+    <nav class="tabs" id="tabs"></nav>
+
+    <!-- ============ LOBBY ============ -->
+    <section class="view on" id="view-lobby">
+      <div class="glass jackpot-banner rise">
+        <div class="jp-lbl">💰 JACKPOT PROGRESIF 💰</div>
+        <div class="jp-amt" id="jpAmt">0</div>
+        <div class="jp-sub">2% dari setiap taruhan masuk pot · menangkan seluruhnya dengan 7-7-7 di Slot Sultan</div>
+        <button class="bonus-pill" id="bonusPill" type="button">🎁 Bonus Harian — <span id="bonusPillTxt">klaim</span></button>
+      </div>
+
+      <div class="glass hero rise rise-d1">
+        <h2 class="display gold-text" id="heroHi">SELAMAT DATANG</h2>
+        <p class="sub" id="heroSub">Pilih meja dan kejar jackpot 7-7-7</p>
+        <div class="stat-row">
+          <div class="stat"><b id="stOnline">0</b><span>Online</span></div>
+          <div class="stat"><b>×50</b><span>Jackpot 777</span></div>
+          <div class="stat"><b id="stYou">0</b><span>Koin Kamu</span></div>
+        </div>
+      </div>
+
+      <div class="game-grid">
+        <div class="glass game-card rise rise-d1" data-goto="slot" role="button" tabindex="0">
+          <span class="emoji">🎰</span><h3 class="display">Slot Sultan</h3><p>3 reel · jackpot ×50</p>
+          <span class="go">Main →</span>
+        </div>
+        <div class="glass game-card rise rise-d2" data-goto="dadu" role="button" tabindex="0">
+          <span class="emoji">🎲</span><h3 class="display">Dadu Bandar</h3><p>Besar / kecil · ×2</p>
+          <span class="go">Main →</span>
+        </div>
+        <div class="glass game-card rise rise-d2" data-goto="roulette" role="button" tabindex="0">
+          <span class="emoji">🎡</span><h3 class="display">Roulette</h3><p>Merah/hitam ×2 · hijau ×14</p>
+          <span class="go">Main →</span>
+        </div>
+        <div class="glass game-card rise rise-d3" data-goto="crash" role="button" tabindex="0">
+          <span class="emoji">🚀</span><h3 class="display">Crash Roket</h3><p>Menang sampai ×1000</p>
+          <span class="go">Main →</span>
+        </div>
+        <div class="glass game-card rise rise-d3" data-goto="mines" role="button" tabindex="0">
+          <span class="emoji">💣</span><h3 class="display">Mines</h3><p>5×5 · hindari bom</p>
+          <span class="go">Main →</span>
+        </div>
+        <div class="glass game-card rise rise-d4" data-goto="bonus" role="button" tabindex="0" style="border-color:rgba(61,220,132,.35)">
+          <span class="emoji">🎁</span><h3 class="display">Bonus &amp; Misi</h3><p>Streak harian + 3 misi</p>
+          <span class="go" style="color:var(--win)">Klaim →</span>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="glass card rise rise-d3">
+          <h3 class="panel-h display">⚡ Live Feed <span class="spin-lbl"><span class="dotp"></span> global</span></h3>
+          <div class="live-feed" id="feedList"><div class="empty">Menunggu aksi pertama…</div></div>
+        </div>
+        <div class="glass card rise rise-d4">
+          <h3 class="panel-h display">👑 Peringkat Koin</h3>
+          <div id="lobbyLb" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLOT ============ -->
+    <section class="view" id="view-slot">
+      <button class="back-link" data-back>← Lobby</button>
+      <div class="game-page">
+        <div>
+          <div class="glass play-zone">
+            <div class="play-head">
+              <h3 class="display gold-text">🎰 SLOT SULTAN</h3><span class="odds">777 ×50 + pot jackpot · tripel ×3-8 · dobel ×2</span>
+            </div>
+            <div class="reels" style="margin-top:14px">
+              <div class="reel" id="reel0"><div class="col"><span class="sym">?</span><span class="sub">slot</span></div></div>
+              <div class="reel" id="reel1"><div class="col"><span class="sym">?</span><span class="sub">slot</span></div></div>
+              <div class="reel" id="reel2"><div class="col"><span class="sym">?</span><span class="sub">slot</span></div></div>
+            </div>
+            <div id="slotResult"></div>
+          </div>
+          <div class="bet-box glass" id="slotBet"></div>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="btn btn-gold" id="slotSpin" style="flex:1;min-height:54px;font-size:1.05rem;letter-spacing:.08em">PUTAR REEL</button>
+            <button class="btn btn-ghost" id="slotAuto" style="min-height:54px" title="Auto spin 10x">🔁 Auto</button>
+          </div>
+        </div>
+        <div class="glass card">
+          <h3 class="panel-h display">💰 Tabel Bayaran</h3>
+          <div class="slot-pay" style="flex-direction:column;align-items:stretch;gap:8px">
+            <div class="feed-row"><span class="g">7️⃣</span><span class="u">7 — 7 — 7</span><span class="r">JACKPOT ×50 + POT</span></div>
+            <div class="feed-row"><span class="g">🍫</span><span class="u">BAR ×3</span><span class="r">×8</span></div>
+            <div class="feed-row"><span class="g">⭐</span><span class="u">Bintang ×3</span><span class="r">×6</span></div>
+            <div class="feed-row"><span class="g">💎</span><span class="u">Berlian ×3</span><span class="r">×4</span></div>
+            <div class="feed-row"><span class="g">♥️</span><span class="u">Hati ×3</span><span class="r">×3</span></div>
+            <div class="feed-row"><span class="g">✌️</span><span class="u">Dua simbol sama</span><span class="r">×2</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DADU ============ -->
+    <section class="view" id="view-dadu">
+      <button class="back-link" data-back>← Lobby</button>
+      <div class="game-page">
+        <div>
+          <div class="glass play-zone dice-stage">
+            <div class="play-head" style="text-align:left">
+              <h3 class="display gold-text">🎲 DADU BANDAR</h3><span class="odds">besar/kecil ×2 · angka 7 hak bandar</span>
+            </div>
+            <div class="dice-pit">
+              <div class="die" id="die0"></div>
+              <div class="die" id="die1"></div>
+              <div class="dice-sum"><b id="sumTxt">7</b><span>jumlah</span></div>
+            </div>
+            <div class="choice-row">
+              <button class="chc on" id="chcBesar" type="button">BESAR<small>total 8 – 12</small></button>
+              <button class="chc" id="chcKecil" type="button">KECIL<small>total 2 – 6</small></button>
+            </div>
+            <div id="diceResult"></div>
+          </div>
+          <div class="bet-box glass" id="diceBet"></div>
+          <button class="btn btn-gold" id="diceRoll" style="width:100%;min-height:54px;font-size:1.05rem;margin-top:12px;letter-spacing:.08em">
+            LEMPAR DADU
+          </button>
+        </div>
+        <div class="glass card">
+          <h3 class="panel-h display">📖 Aturan Meja Dadu</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:.84rem;color:var(--mut)">
+            <div class="feed-row"><span class="g">🎯</span><span class="u">Pilih BESAR atau KECIL lalu lempar dua dadu.</span></div>
+            <div class="feed-row"><span class="g">💰</span><span class="u">Tebakan benar = taruhan ×2 kembali.</span></div>
+            <div class="feed-row"><span class="g">🃏</span><span class="u">Total 7 = meja makan, kalah. Bandar senyum.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROULETTE ============ -->
+    <section class="view" id="view-roulette">
+      <button class="back-link" data-back>← Lobby</button>
+      <div class="game-page">
+        <div>
+          <div class="glass play-zone rl-stage">
+            <div class="play-head" style="width:100%">
+              <h3 class="display gold-text">🎡 ROULETTE KILAT</h3><span class="odds">merah/hitam ×2 · hijau ×14</span>
+            </div>
+            <div class="rl-wheel-wrap">
+              <div class="rl-pointer" aria-hidden="true"></div>
+              <div class="rl-wheel" id="rlWheel">
+                <div class="rl-hub" id="rlHub"><b id="rlHubTxt">?</b><span>hasil</span></div>
+              </div>
+            </div>
+            <div class="rl-lands" id="rlChoices">
+              <button class="chc on" data-c="MERAH" type="button">MERAH<small>×2</small></button>
+              <button class="chc" data-c="HITAM" type="button">HITAM<small>×2</small></button>
+              <button class="chc" data-c="HIJAU" type="button">HIJAU<small>×14</small></button>
+            </div>
+            <div class="rl-hist" id="rlHist"></div>
+            <div id="rlResult" style="width:100%"></div>
+          </div>
+          <div class="bet-box glass" id="rlBet"></div>
+          <button class="btn btn-gold" id="rlSpin" style="width:100%;min-height:54px;font-size:1.05rem;margin-top:12px;letter-spacing:.08em">
+            PUTAR RODA
+          </button>
+        </div>
+        <div class="glass card">
+          <h3 class="panel-h display">🎨 Pola Warna</h3>
+          <p class="hint">15 slot: 7 merah · 7 hitam · 1 hijau. Hasil dihitung server — 100% adil terhadap rig bandar.</p>
+          <div class="rl-hist" id="rlPattern" style="justify-content:flex-start"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CRASH ============ -->
+    <section class="view" id="view-crash">
+      <button class="back-link" data-back>← Lobby</button>
+      <div class="game-page">
+        <div>
+          <div class="glass play-zone">
+            <div class="play-head">
+              <h3 class="display gold-text">🚀 CRASH ROKET</h3><span class="odds">cash-out sebelum meledak · ×1.01 – ×1000</span>
+            </div>
+            <div class="crash-area">
+              <canvas id="crashCanvas"></canvas>
+              <div class="crash-mult" id="crashMult">×1.00</div>
+              <div class="crash-status" id="crashStatus">pasang taruhan lalu luncurkan roket</div>
+            </div>
+            <div class="crash-hist" id="crashHist"></div>
+            <div id="crashResult"></div>
+          </div>
+          <div class="bet-box glass" id="crashBet"></div>
+          <div class="pgrid2" style="margin-top:12px">
+            <div>
+              <label class="lbl" for="crashAuto">Auto Cash-Out (×)</label>
+              <input class="field" id="crashAuto" inputmode="decimal" value="2.00" placeholder="mis. 2.00">
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <button class="btn btn-gold" id="crashGo" style="width:100%;min-height:52px;font-size:1rem;letter-spacing:.06em">🚀 LUNCURKAN</button>
+            </div>
+          </div>
+        </div>
+        <div class="glass card">
+          <h3 class="panel-h display">📈 Cara Main Crash</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="feed-row"><span class="g">1️⃣</span><span class="u">Pasang taruhan, atur auto cash-out.</span></div>
+            <div class="feed-row"><span class="g">2️⃣</span><span class="u">Multiplier naik terus selama roket terbang.</span></div>
+            <div class="feed-row"><span class="g">3️⃣</span><span class="u">Tarik (CASH OUT) sebelum roket meledak!</span></div>
+            <div class="feed-row"><span class="g">💥</span><span class="u">Meledak = taruhan hangus.</span></div>
+            <div class="feed-row"><span class="g">🤖</span><span class="u">Auto cash-out menarik otomatis di angka targetmu.</span></div>
+          </div>
+          <p class="hint" style="margin:12px 0 0">Titik ledakan ditentukan server saat luncur — tidak bisa di-boost dari browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MINES ============ -->
+    <section class="view" id="view-mines">
+      <button class="back-link" data-back>← Lobby</button>
+      <div class="game-page">
+        <div>
+          <div class="glass play-zone">
+            <div class="play-head">
+              <h3 class="display gold-text">💣 MINES SULTAN</h3><span class="odds">buka tile · tarik kapan saja</span>
+            </div>
+            <div class="mines-head">
+              <div class="mines-stat"><b id="mBombN">3</b><span>bom</span></div>
+              <div class="mines-stat"><b id="mMult">×1.00</b><span>multiplier</span></div>
+              <div class="mines-stat"><b id="mNext">×1.13</b><span>tile berikut</span></div>
+            </div>
+            <div class="mines-grid" id="minesGrid"></div>
+            <div class="mines-status" id="minesStatus">Atur jumlah bom lalu mulai.</div>
+            <div id="minesResult"></div>
+          </div>
+          <div class="bet-box glass" id="minesBet"></div>
+          <div class="pgrid2" style="margin-top:12px">
+            <div>
+              <label class="lbl" for="mBombSel">Jumlah Bom (1–24)</label>
+              <input type="range" id="mBombSel" min="1" max="24" value="3">
+              <div style="display:flex;justify-content:space-between;font-size:.64rem;color:var(--mut);margin-top:4px">
+                <span>aman (1)</span><span>ngeri (24)</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:8px">
+              <button class="btn btn-gold" id="mStart" style="flex:1;min-height:52px">▶ Mulai</button>
+              <button class="btn btn-red" id="mCash" style="flex:1;min-height:52px;display:none">💰 Tarik</button>
+            </div>
+          </div>
+        </div>
+        <div class="glass card">
+          <h3 class="panel-h display">💣 Cara Main Mines</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="feed-row"><span class="g">1️⃣</span><span class="u">Pasang taruhan + jumlah bom, lalu MULAI.</span></div>
+            <div class="feed-row"><span class="g">2️⃣</span><span class="u">Buka tile aman — multiplier naik tiap tile.</span></div>
+            <div class="feed-row"><span class="g">3️⃣</span><span class="u">Kena bom = hangus. Tarik sebelum itu!</span></div>
+            <div class="feed-row"><span class="g">🎚️</span><span class="u">Bom banyak = multiplier lebih nakal.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BONUS & MISI ============ -->
+    <section class="view" id="view-bonus">
+      <div class="glass card rise">
+        <h3 class="panel-h display">🎁 Bonus Harian</h3>
+        <div class="bonus-claim">
+          <div>
+            <div class="bonus-amt" id="bonusAmt">10.000</div>
+            <div class="streak-dots" id="streakDots"></div>
+            <div class="bonus-info" id="bonusInfo">streak 0 hari</div>
+          </div>
+          <button class="btn btn-gold" id="bonusClaim" style="min-height:54px;padding:0 28px">KLAIM</button>
+        </div>
+      </div>
+      <div class="glass card rise rise-d1" style="margin-top:14px">
+        <h3 class="panel-h display">🎯 Misi Harian <span class="cnt" id="missionCnt">0/3</span></h3>
+        <p class="hint">Reset setiap hari. Selesaikan ketiganya untuk hadiah ekstra.</p>
+        <div id="missionList"></div>
+      </div>
+      <div class="glass card rise rise-d2" style="margin-top:14px">
+        <h3 class="panel-h display">🏅 VIP Tiers</h3>
+        <p class="hint">Total taruhan kumulatif menaikkan tier — tier lebih tinggi = bonus harian lebih besar.</p>
+        <div id="vipList"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROFIL ============ -->
+    <section class="view" id="view-profil">
+      <div class="glass card rise">
+        <div class="prof-head">
+          <div class="avatar" id="avatar"></div>
+          <div class="prof-id">
+            <h3 class="display gold-text" id="profName">—</h3>
+            <p id="profMeta">—</p>
+            <div class="vip-tag" id="profVip" style="display:inline-block;margin-top:7px">BRONZE</div>
+          </div>
+        </div>
+        <div class="prof-lvl" style="margin-top:16px">
+          <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut);margin-bottom:6px">
+            <b style="color:#c3ccff" id="profLvlLbl">Level 1</b><span id="profXpLbl">0 / 100 XP</span>
+          </div>
+          <div class="lvl-bar"><i id="profXpBar"></i></div>
+        </div>
+      </div>
+      <div class="glass card rise rise-d1" style="margin-top:14px">
+        <h3 class="panel-h display">📊 Statistik</h3>
+        <div class="prof-stats" id="profStats"></div>
+      </div>
+      <div class="glass card rise rise-d2" style="margin-top:14px">
+        <h3 class="panel-h display">🏆 Achievements <span class="cnt" id="achCnt">0/14</span></h3>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PAPAN (leaderboard) ============ -->
+    <section class="view" id="view-papan">
+      <div class="glass card">
+        <h3 class="panel-h display">👑 Papan Peringkat</h3>
+        <div class="lb-tabs" id="lbTabs">
+          <button class="lb-tab on" data-k="coins" type="button">💰 Koin</button>
+          <button class="lb-tab" data-k="level" type="button">⭐ Level</button>
+          <button class="lb-tab" data-k="bigwin" type="button">💥 Menang Terbesar</button>
+          <button class="lb-tab" data-k="wager" type="button">🔥 Total Taruhan</button>
+        </div>
+        <div id="lbFull" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </section>
+
+    <!-- ============ RIWAYAT ============ -->
+    <section class="view" id="view-riwayat">
+      <div class="glass card">
+        <h3 class="panel-h display">🧾 Riwayat Putaran</h3>
+        <div class="hist-stats" id="histStats"></div>
+        <div class="chips" id="histChips">
+          <button class="chip on" data-f="ALL" type="button">Semua</button>
+          <button class="chip" data-f="SLOT" type="button">🎰 Slot</button>
+          <button class="chip" data-f="DADU" type="button">🎲 Dadu</button>
+          <button class="chip" data-f="ROULETTE" type="button">🎡 Roulette</button>
+          <button class="chip" data-f="CRASH" type="button">🚀 Crash</button>
+          <button class="chip" data-f="MINES" type="button">💣 Mines</button>
+        </div>
+        <div id="histList" style="display:flex;flex-direction:column;gap:7px"></div>
+      </div>
+    </section>
+
+    <!-- ============ BANDAR ============ -->
+    <section class="view" id="view-bandar">
+      <div class="panel-banner bandar-banner glass rise">
+        <span class="em">🕶️</span>
+        <div><b>PANEL BANDAR — RAHASIA</b><p>Stasiun kontrol meja. Jangan sampai pemain lihat layar ini.</p></div>
+      </div>
+
+      <div class="glass card rise rise-d1">
+        <h3 class="panel-h display">🎚️ Mode Meja <span class="cnt" id="rigNow">ADIL</span></h3>
+        <p class="hint">Atur hasil putaran pemain — dihitung di server, mustahil dibongkar dari console pemain.</p>
+        <div class="mode-grid">
+          <button class="mode-card" data-mode="NORMAL" type="button"><span class="em">⚖️</span><b>ADIL</b><small>hasil acak sungguhan</small></button>
+          <button class="mode-card" data-mode="FORCE_WIN" type="button"><span class="em">🪄</span><b>RAYU: MENANG</b><small>pemain sultan terus</small></button>
+          <button class="mode-card" data-mode="FORCE_LOSE" type="button"><span class="em">🩸</span><b>SEDOT: KALAH</b><small>bandar tak pernah kalah</small></button>
+        </div>
+        <div class="pgrid2" style="margin-top:12px">
+          <div>
+            <label class="lbl" for="rigGame">Meja Sasaran</label>
+            <select class="field" id="rigGame">
+              <option value="ALL">Semua Meja</option>
+              <option value="SLOT">Slot Sultan</option>
+              <option value="DADU">Dadu Bandar</option>
+              <option value="ROULETTE">Roulette Kilat</option>
+              <option value="CRASH">Crash Roket</option>
+              <option value="MINES">Mines Sultan</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl" for="rigUser">Sasarkan Pemain <span style="text-transform:none;letter-spacing:0">(kosong = semua)</span></label>
+            <input class="field" id="rigUser" maxlength="20" placeholder="username target">
+          </div>
+        </div>
+      </div>
+
+      <div class="glass card rise rise-d2">
+        <h3 class="panel-h display">🪙 Kelola Koin Pemain</h3>
+        <div class="search-row">
+          <input class="field" id="userSearch" placeholder="🔍 cari username…">
+        </div>
+        <div class="set-form" style="margin-bottom:12px">
+          <input class="field" id="setUser" placeholder="username">
+          <input class="field" id="setAmt" inputmode="numeric" placeholder="jumlah koin">
+          <button class="btn btn-gold" id="setGo" type="button">SET</button>
+        </div>
+        <div class="scrolly" id="bandarUsers"></div>
+      </div>
+
+      <div class="panel-2col">
+        <div class="glass card rise rise-d3">
+          <h3 class="panel-h display">🤖 Bot <span class="cnt" id="botCount">0</span></h3>
+          <div style="display:flex;gap:8px;margin-bottom:12px">
+            <input class="field" id="botName" maxlength="20" placeholder="nama_bot" style="flex:1">
+            <button class="btn btn-ghost" id="botAdd" type="button">+ Pasang</button>
+          </div>
+          <div class="slider-row" style="margin:0 0 12px">
+            <span style="font-size:.72rem;color:var(--mut);white-space:nowrap">aktifitas</span>
+            <input type="range" id="botFreq" min="1" max="10" value="5">
+            <span style="font-size:.72rem;color:var(--gold2);font-weight:800;white-space:nowrap" id="botFreqLbl">5/10</span>
+          </div>
+          <div class="scrolly" id="botList" style="max-height:240px"></div>
+        </div>
+        <div class="glass card rise rise-d3">
+          <h3 class="panel-h display">📡 Live Feed Meja</h3>
+          <p class="hint"><span class="spin-lbl"><span class="dotp"></span> streaming</span> — 30 putaran terakhir semua pemain.</p>
+          <div class="scrolly" id="bandarFeed" style="max-height:280px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OWNER (khusus OWNER — server menolak bandar) ============ -->
+    <section class="view" id="view-owner">
+      <div class="panel-banner owner-banner glass rise">
+        <span class="em">👑</span>
+        <div><b>PANEL OWNER — TAHTA</b><p>Kekuasaan tertinggi Kasino Juna. Khusus ad4m — bandar tidak punya akses.</p></div>
+      </div>
+
+      <div class="glass card rise rise-d1">
+        <h3 class="panel-h display">📣 Pengumuman Berjalan</h3>
+        <p class="hint">Teks ini tampil berjalan di header untuk semua pengunjung, realtime.</p>
+        <textarea class="field" id="mqText" rows="3" maxlength="300" placeholder="Contoh: MALAM SULTAN — jackpot 777 naik jadi ×99 mulai jam 8!"></textarea>
+        <button class="btn btn-gold" id="mqSave" type="button" style="margin-top:10px">🚀 Tayangkan</button>
+      </div>
+
+      <div class="glass card rise rise-d2">
+        <h3 class="panel-h display">🏦 Statistik Rumah</h3>
+        <p class="hint">Ringkasan seluruh kasino — terhitung sejak data terakhir.</p>
+        <div class="hs-grid" id="houseStats"></div>
+      </div>
+
+      <div class="panel-2col">
+        <div class="glass card rise rise-d3">
+          <h3 class="panel-h display">⚙️ Kontrol Ekonomi</h3>
+          <div class="set-form" style="margin-bottom:12px">
+            <input class="field" id="potSet" inputmode="numeric" placeholder="set jackpot pot">
+            <button class="btn btn-ghost" id="potGo" type="button" style="white-space:nowrap">Set Pot</button>
+          </div>
+          <div class="set-form">
+            <input class="field" id="bonusSet" inputmode="numeric" placeholder="set bonus harian dasar">
+            <button class="btn btn-ghost" id="bonusGo" type="button" style="white-space:nowrap">Set Bonus</button>
+          </div>
+        </div>
+        <div class="glass card rise rise-d3">
+          <h3 class="panel-h display">🌐 Database</h3>
+          <p class="hint" id="dbInfo">Backend database aktif.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost" id="dbRefresh" type="button">🔄 Muat Ulang</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass card rise rise-d4">
+        <h3 class="panel-h display">🎖️ Jabatan Bandar</h3>
+        <p class="hint">Angkat pemain jadi bandar (akses panel rahasia), atau turunkan kalau bocor. Bandar TIDAK pernah bisa melihat panel ini.</p>
+        <div class="scrolly" id="ownerRoles"></div>
+      </div>
+
+      <div class="glass card rise rise-d4">
+        <h3 class="panel-h display">💣 Zona Berbahaya</h3>
+        <p class="hint">Reset saldo semua pemain asli ke 10.000 koin. Bot tidak terpengaruh.</p>
+        <button class="btn btn-red" id="resetAll" type="button">♻️ Reset Semua Saldo Pemain</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="botnav"><div class="botnav-in" id="botnav"></div></nav>
+  <div class="autospin-badge" id="autoBadge"><span>🔁 Auto-spin tersisa</span><span class="cnt" id="autoCnt">10</span><button id="autoStop" type="button">STOP</button></div>
+</div>
+
+<!-- ================= MODALS ================= -->
+<div class="modal-wrap" id="modalSettings">
+  <div class="glass modal">
+    <h3 class="display gold-text">⚙️ Pengaturan</h3>
+    <p class="m-sub">Preferensi tersimpan di browser ini.</p>
+    <div class="opt-row">
+      <div class="t"><b>🔊 Efek Suara</b><small>bunyi spin, menang, kalah</small></div>
+      <div class="switch on" id="optSound" role="switch" tabindex="0"></div>
+    </div>
+    <div class="opt-row">
+      <div class="t"><b>✨ Animasi Latar</b><small>aurora, partikel, confetti</small></div>
+      <div class="switch on" id="optFx" role="switch" tabindex="0"></div>
+    </div>
+    <div class="opt-row">
+      <div class="t"><b>🎬 Animasi Panjang</b><small>roda &amp; reel berputar lebih lama</small></div>
+      <div class="switch on" id="optAnim" role="switch" tabindex="0"></div>
+    </div>
+    <button class="btn btn-gold" id="settingsClose" style="width:100%;margin-top:6px">Selesai</button>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modalWelcome">
+  <div class="glass modal">
+    <h3 class="display gold-text">Selamat Datang! 🎉</h3>
+    <p class="m-sub" id="welcomeName">Kamu resmi pemain Kasino Juna.</p>
+    <div class="wsteps">
+      <div class="wstep"><span class="em">🎁</span><div><b>Bonus harian + misi</b><small>Klaim tiap hari — streak panjang = bonus besar.</small></div></div>
+      <div class="wstep"><span class="em">🎰</span><div><b>5 meja permainan</b><small>Slot, Dadu, Roulette, Crash, Mines.</small></div></div>
+      <div class="wstep"><span class="em">🌐</span><div><b>Server + database global</b><small>Progress tersimpan di server — lanjut dari perangkat mana pun.</small></div></div>
+      <div class="wstep"><span class="em">🏆</span><div><b>XP, Level &amp; Achievements</b><small>Main = naik level = hadiah koin.</small></div></div>
+    </div>
+    <button class="btn btn-gold" id="welcomeClose" style="width:100%;margin-top:14px"> Gas Mulai! 🚀</button>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modalConfirm">
+  <div class="glass modal">
+    <h3 class="display gold-text" id="cfTitle">Yakin?</h3>
+    <p class="m-sub" id="cfMsg">Tindakan ini tidak bisa dibatalkan.</p>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn btn-ghost" id="cfNo" style="flex:1">Batal</button>
+      <button class="btn btn-red" id="cfYes" style="flex:1">Ya, Lanjut</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+
+/* ---------- CRASH & MINES di mobile ---------- */
+@media(max-width:760px){
+  .crash-area{height:clamp(190px,52vw,260px)}
+}
+/* ---------- COUNT-UP WALLET ---------- */
+.wallet b{font-variant-numeric:tabular-nums}
+/* ---------- ACH TOAST ---------- */
+.toast.ach{border-color:rgba(246,196,83,.55);background:linear-gradient(150deg,rgba(50,38,8,.92),rgba(20,15,6,.92))}
+.toast.ach .ic{animation:chipFloat 2s ease-in-out infinite}
+/* ---------- PARTIKEL FLOAT (dekor) ---------- */
+#floaters{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.floater{position:absolute;bottom:-40px;font-size:1rem;opacity:0;will-change:transform,opacity;
+  animation:floatY linear forwards;filter:drop-shadow(0 0 8px rgba(246,196,83,.3))}
+@keyframes floatY{0%{opacity:0;transform:translateY(0) rotate(0deg)}8%{opacity:.5}
+  92%{opacity:.4}100%{opacity:0;transform:translateY(-108vh) rotate(340deg)}}
+/* ---------- SEARCH INPUT ---------- */
+.search-row{display:flex;gap:8px;margin-bottom:11px}
+.search-row .field{flex:1;padding:.7rem 1rem;font-size:.9rem}
+/* ---------- EXACT SET FORM ---------- */
+.set-form{display:grid;grid-template-columns:1.6fr 1fr auto;gap:8px;align-items:end}
+@media(max-width:560px){.set-form{grid-template-columns:1fr}}
+/* ---------- TAB HINT ---------- */
+.tab-hint{font-size:.72rem;color:var(--mut);margin-bottom:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* ---------- HISTORY STATS ---------- */
+.hist-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:13px}
+@media(max-width:560px){.hist-stats{grid-template-columns:repeat(2,1fr)}}
+.hist-stat{background:rgba(0,0,255,.001);border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.24);
+  border-radius:12px;padding:10px 6px;text-align:center}
+.hist-stat b{display:block;font-size:.9rem;color:var(--gold2)}
+.hist-stat span{font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+/* ---------- RESPONSIVE PANEL 2-COL ---------- */
+.panel-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:900px){.panel-2col{grid-template-columns:1fr}}
+/* ---------- BIG WIN FLASH ---------- */
+#bigwin{position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;
+  pointer-events:none;background:radial-gradient(ellipse at center,rgba(246,196,83,.12),transparent 65%)}
+#bigwin.on{display:flex;animation:bwIn .5s cubic-bezier(.34,1.56,.64,1) both}
+#bigwin .bw-txt{font-family:'Bebas Neue',cursive;font-size:clamp(3rem,14vw,6rem);text-align:center;line-height:.95;
+  background:linear-gradient(180deg,#fff7dd,#ffe9a8 40%,#f6c453 65%,#c98a1e);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 40px rgba(246,196,83,.6));animation:bwPop 1.9s ease both}
+#bigwin .bw-sub{text-align:center;color:var(--gold2);font-weight:800;letter-spacing:.2em;
+  font-size:clamp(.8rem,3vw,1.1rem);margin-top:6px;animation:bwPop 1.9s ease both .1s both}
+@keyframes bwIn{from{opacity:0}to{opacity:1}}
+@keyframes bwPop{0%{transform:scale(.4);opacity:0}14%{transform:scale(1.12);opacity:1}
+  24%{transform:scale(1)}82%{transform:scale(1);opacity:1}100%{transform:scale(1.06);opacity:0}}
+/* ---------- LEVEL UP FLASH ---------- */
+#lvlup{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:1400;display:none;
+  text-align:center;pointer-events:none}
+#lvlup.on{display:block;animation:bwPop 2.2s ease both}
+#lvlup .lu-t{font-family:'Bebas Neue',cursive;font-size:clamp(2rem,8vw,3.2rem);
+  background:linear-gradient(180deg,#dfe4ff,#b8c2ff 50%,#7c8cff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 30px rgba(124,140,255,.55))}
+#lvlup .lu-s{color:#c3ccff;font-weight:800;font-size:.9rem;letter-spacing:.12em}
+/* ---------- AUTO-SPIN ---------- */
+.autospin-badge{position:fixed;bottom:calc(104px + var(--safe-b));left:50%;transform:translateX(-50%);
+  z-index:60;display:none;align-items:center;gap:10px;padding:9px 16px;border-radius:99px;
+  background:rgba(16,13,32,.9);border:1px solid rgba(246,196,83,.5);backdrop-filter:blur(14px);
+  font-size:.78rem;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.autospin-badge.on{display:flex}
+.autospin-badge .cnt{color:var(--gold2);font-weight:800}
+.autospin-badge button{color:var(--lose);font-weight:800;font-size:.78rem}
+@media(min-width:761px){.autospin-badge{bottom:24px}}
