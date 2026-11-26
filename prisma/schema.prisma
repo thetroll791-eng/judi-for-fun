@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Pengguna kasino mainan. Role: OWNER | ADMIN (bandar) | PLAYER
+model User {
+  id           String        @id @default(cuid())
+  username     String        @unique
+  password     String // hash sha256(salt + password)
+  role         String        @default("PLAYER")
+  coins        Int           @default(10000)
+  banned       Boolean       @default(false)
+  isBot        Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  rounds       GameRound[]
+  transactions Transaction[]
+}
+
+// Satu putaran permainan
+model GameRound {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      String // SLOT | DADU | ROULETTE
+  bet       Int
+  payout    Int // total koin yang kembali (0 = kalah total)
+  detail    String // ringkasan hasil dalam JSON
+  rigged    Boolean  @default(false) // hasil diatur bandar/owner (rahasia)
+  createdAt DateTime @default(now())
+}
+
+// Catatan mutasi koin
+model Transaction {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String // BONUS | BET | WIN | ADJUST | RESET
+  amount    Int // bisa negatif
+  note      String   @default("")
+  createdAt DateTime @default(now())
+}
+
+// Panel rahasia bandar: mengatur hasil putaran berikutnya (cuma buat lelucon)
+model RigConfig {
+  id         String   @id @default("rig")
+  mode       String   @default("NORMAL") // NORMAL | FORCE_WIN | FORCE_LOSE
+  targetGame String   @default("ALL") // ALL | SLOT | DADU | ROULETTE
+  targetUser String   @default("") // kosong = semua pemain
+  updatedBy  String   @default("")
+  updatedAt  DateTime @default(now())
+}
+
+// Pengaturan situs (teks pengumuman berjalan, dll.)
+model Setting {
+  key   String @id
+  value String
+}
